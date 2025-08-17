@@ -1,5 +1,24 @@
-<ul>
-    @for (room of rooms; track $index) {
-        <li>{{room.id}}</li>
-    }
-</ul>
+<div class="card-list">
+  @for (room of rooms; track $index) {
+      <mat-card class="room-card" appearance="outlined">
+        <mat-card-header>
+          <mat-card-title-group>
+            <mat-card-title>Room {{room.number}}</mat-card-title>
+            <mat-card-subtitle>{{room.type}}</mat-card-subtitle>
+            <img mat-card-md-image src="https://material.angular.dev/assets/img/examples/shiba2.jpg">
+          </mat-card-title-group>
+        </mat-card-header>
+        <mat-card-content>
+          Costo por noche S/.{{room.price}}
+        </mat-card-content>
+        <mat-card-actions>
+            <button matButton (click)="onUpdateClick(room.id)">Actualizar disponibilidad</button>
+        </mat-card-actions>
+      </mat-card>
+  }
+</div>
+
+<button mat-fab class="fab-add" (click)="onAddClick()">
+  <mat-icon>add</mat-icon>
+  Agregar
+</button>
