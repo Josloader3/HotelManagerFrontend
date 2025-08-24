@@ -1,0 +1,50 @@
+<div class="main-container">
+    <mat-toolbar class="main-toolbar">
+        <button mat-icon-button (click)="sidenav.toggle()">
+            @if (!sidenav.opened) {
+                <mat-icon>menu</mat-icon>
+            } @else {
+                <mat-icon>close</mat-icon>
+            }
+        </button>
+
+        <span>HOTEL MANAGER</span>
+        
+        <span class="main-spacer"></span>
+
+        <button mat-icon-button [matMenuTriggerFor]="menu">
+            <mat-icon>more_vert</mat-icon>
+        </button>
+        
+        <mat-menu #menu="matMenu">
+            <button mat-menu-item>
+                <mat-icon>account_box</mat-icon>
+                <span>Mi cuenta</span>
+            </button>
+            <button mat-menu-item (click)="sidenav.opened = false">
+                <mat-icon>exit_to_app</mat-icon>
+                <span>Cerrar sesión</span>
+            </button>
+        </mat-menu>
+    </mat-toolbar>
+
+    <mat-sidenav-container class="main-sidenav-container">
+        <mat-sidenav #sidenav style="width: 250px" mode="push">
+            <img src="favicon.ico" width="128" style="margin-left: 20px">
+            <mat-divider></mat-divider>
+            <button class="navButton" mat-menu-item routerLink="/pages/room" (click)="sidenav.toggle()">
+                <mat-icon>hotel</mat-icon>
+                <span>Room</span>
+            </button>
+            <mat-divider></mat-divider>
+            <button class="navButton" mat-menu-item routerLink="/pages/reservation" (click)="sidenav.toggle()">
+                <mat-icon>book</mat-icon>
+                <span>Reservation</span>
+            </button>
+        </mat-sidenav>
+
+        <mat-sidenav-content>
+            <router-outlet></router-outlet>
+        </mat-sidenav-content>
+    </mat-sidenav-container>
+</div>

@@ -5,6 +5,7 @@ import { RoomModel } from '../../model/room.model';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { environment } from '../../../environments/environment.development';
 
 @Component({
   selector: 'app-room',
@@ -17,6 +18,7 @@ export class Room {
   rooms: RoomModel[];
   gridCols = 3;
   private roomService = inject(RoomService);
+  defaultImgRoom: string = `${environment.DEFAULT_IMG_ROOM}`;
 
   constructor(private breakpointObserver: BreakpointObserver) {
     this.breakpointObserver.observe([
